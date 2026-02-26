@@ -18,17 +18,22 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { RootStackParamList } from './constant';
 import React from 'react';
+import HomeScreen from './HomeScreen';
+import FetchScreen from './FetchScreen';
+import AxiosScreen from './AxiosScreen';
 
 function App() {
 
   const Stack = createNativeStackNavigator<RootStackParamList>();
-  const data = ["Apple", "Mango", "Banana"];
   return (
       <SafeAreaProvider>
         <NavigationContainer>
-        <Stack.Navigator>
+        <Stack.Navigator initialRouteName ='Home'>
+          <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="A" component={A} />
           <Stack.Screen name="B" component={B} />
+          <Stack.Screen name="FetchAPI" component={FetchScreen} />
+          <Stack.Screen name="AxiosAPI" component={AxiosScreen} />
         </Stack.Navigator>
       </NavigationContainer>
       </SafeAreaProvider>
